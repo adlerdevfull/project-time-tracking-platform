@@ -2,18 +2,20 @@ import { createContext, useContext, useMemo, useState, useCallback } from 'react
 
 const messages = {
   "en": {
-    "appName": "Time Tracking",
-    "appTagline": "Projects & timesheets",
+    "appName": "Projects Platform",
+    "appTagline": "Projects & time tracking",
     "logout": "Log out",
+    "loading": "Loading…",
     "language": "Language",
     "login": {
-      "title": "Time Tracking",
-      "subtitle": "Projects & timesheets",
+      "title": "Projects Platform",
+      "subtitle": "Projects & time tracking",
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
       "loading": "Signing in…",
-      "error": "Invalid credentials"
+      "error": "Invalid credentials",
+      "hint": "admin@platform.test / password"
     },
     "nav": {
       "home": "Dashboard",
@@ -21,43 +23,51 @@ const messages = {
       "tasks": "Tasks",
       "time": "Time"
     },
-    "dashboard": "Dashboard"
+    "dashboard": {
+      "title": "Dashboard"
+    }
   },
   "es": {
-    "appName": "Control de Horas",
-    "appTagline": "Proyectos y partes",
+    "appName": "Plataforma de Proyectos",
+    "appTagline": "Proyectos y tiempo",
     "logout": "Cerrar sesión",
+    "loading": "Cargando…",
     "language": "Idioma",
     "login": {
-      "title": "Control de Horas",
-      "subtitle": "Proyectos y partes",
+      "title": "Plataforma de Proyectos",
+      "subtitle": "Proyectos y tiempo",
       "email": "Email",
       "password": "Contraseña",
       "submit": "Iniciar sesión",
       "loading": "Entrando…",
-      "error": "Credenciales inválidas"
+      "error": "Credenciales inválidas",
+      "hint": "admin@platform.test / password"
     },
     "nav": {
       "home": "Dashboard",
       "projects": "Proyectos",
       "tasks": "Tareas",
-      "time": "Horas"
+      "time": "Tiempo"
     },
-    "dashboard": "Dashboard"
+    "dashboard": {
+      "title": "Dashboard"
+    }
   },
   "pt": {
-    "appName": "Controle de Horas",
-    "appTagline": "Projetos e apontamentos",
+    "appName": "Plataforma de Projetos",
+    "appTagline": "Projetos e horas",
     "logout": "Sair",
+    "loading": "Carregando…",
     "language": "Idioma",
     "login": {
-      "title": "Controle de Horas",
-      "subtitle": "Projetos e apontamentos",
+      "title": "Plataforma de Projetos",
+      "subtitle": "Projetos e horas",
       "email": "Email",
       "password": "Senha",
       "submit": "Entrar",
       "loading": "Entrando…",
-      "error": "Credenciais inválidas"
+      "error": "Credenciais inválidas",
+      "hint": "admin@platform.test / password"
     },
     "nav": {
       "home": "Dashboard",
@@ -65,7 +75,9 @@ const messages = {
       "tasks": "Tarefas",
       "time": "Horas"
     },
-    "dashboard": "Dashboard"
+    "dashboard": {
+      "title": "Dashboard"
+    }
   }
 }
 
@@ -92,7 +104,7 @@ export function I18nProvider({ children }) {
     for (const p of parts) cur = cur?.[p]
     return typeof cur === 'string' ? cur : key
   }, [locale])
-  const value = useMemo(() => ({ locale, setLocale, t, messages: messages[locale] }), [locale, setLocale, t])
+  const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 

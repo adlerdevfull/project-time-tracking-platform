@@ -1,12 +1,14 @@
+import { useI18n } from '../hooks/useI18n'
 import { useState, useEffect } from 'react'
 import { projects, tasks } from '../services/api'
 import { FolderKanban, CheckSquare, Clock, AlertTriangle } from 'lucide-react'
 
 export default function Dashboard() {
+  const { t } = useI18n()
   const [stats, setStats] = useState({ projects: 0, tasks: 0, inProgress: 0, overdue: 0 })
   useEffect(() => {
-    Promise.all([projects.list(), tasks.list()]).then(([p, t]) => {
-      const taskList = t.data.data || t.data || []
+    Promise.all([projects.list(), tasks.list()]).then(([p, tasksRes]) => {
+      const taskList = tasksRes.data.data || t.data || []
       setStats({
         projects: (p.data.data || p.data || []).length,
         tasks: taskList.length,
@@ -18,7 +20,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-6">Dashboard</h2>
+      <h2 className="text-2xl font-bold mb-6">{t('dashboard.title')}</h2>
       <div className="grid grid-cols-4 gap-4">
         {[
           { label: 'Proyectos', value: stats.projects, icon: FolderKanban, color: 'bg-emerald-500' },
